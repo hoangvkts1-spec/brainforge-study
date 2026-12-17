@@ -1,0 +1,3 @@
+﻿question,answer,topic,explanation,hint,type
+"The server must {{c1::comply}} with internal security standards.","comply","Tiếng Anh / Từ vựng công việc / Quy định","Comply with = tuân thủ quy định.","Động từ: tuân thủ","cloze"
+"Phân biệt TCP và UDP trong 2 ý cốt lõi?","TCP hướng kết nối, đảm bảo thứ tự và không mất gói; UDP không kết nối, độ trễ thấp hơn nhưng không đảm bảo truyền tin cậy.","An toàn thông tin / Mạng máy tính / TCP & UDP","TCP dùng cho HTTP/SSH; UDP dùng cho DNS/Video call.","So sánh kết nối & độ tin cậy","flashcard"

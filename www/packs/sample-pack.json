@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "pack_name": "Gói bổ sung — Mạng, Bảo mật & Tiếng Anh (Mẫu cập nhật)",
+  "updated_at": "2026-12-17",
+  "items": [
+    {
+      "id": "sec-web-101",
+      "type": "mcq",
+      "topic": "An toàn thông tin / Bảo mật Web / XSS & CSRF",
+      "tags": [
+        "OWASP",
+        "Web"
+      ],
+      "question": "Biện pháp phòng chống tấn công Stored XSS hiệu quả nhất khi hiển thị dữ liệu do người dùng nhập lên trang HTML là gì?",
+      "hints": [
+        "XSS xảy ra khi trình duyệt hiểu nhầm dữ liệu người dùng thành mã lệnh thực thi (HTML/JS).",
+        "Hãy chọn biện pháp xử lý đúng ngữ cảnh đầu ra thay vì lọc từ khóa sơ sài."
+      ],
+      "options": [
+        {
+          "text": "Output Encoding theo đúng ngữ cảnh (HTML/Attribute/JS) kết hợp Content Security Policy (CSP)",
+          "is_correct": true
+        },
+        {
+          "text": "Dùng Prepared Statements khi lưu chuỗi vào cơ sở dữ liệu",
+          "is_correct": false,
+          "trap_tag": "nham_sqli_vs_xss",
+          "trap_feedback": "Bẫy nhầm lỗ hổng: Prepared Statements chống SQL Injection ở tầng DB, nhưng dữ liệu chứa thẻ <script> vẫn được lưu nguyên vẹn và kích hoạt XSS khi hiển thị ra trình duyệt."
+        },
+        {
+          "text": "Chỉ cần xóa chuỗi '<script>' bằng hàm replace đơn giản",
+          "is_correct": false,
+          "trap_tag": "loc_blacklist_yeu",
+          "trap_feedback": "Lọc blacklist rất dễ bị vượt qua bằng chữ hoa/thường (<ScRiPt>), thẻ <img onerror=...> hoặc lồng chuỗi <scr<script>ipt>."
+        },
+        {
+          "text": "Bật giao thức HTTPS cho toàn bộ website",
+          "is_correct": false,
+          "trap_tag": "nham_https_van_nang",
+          "trap_feedback": "HTTPS chỉ mã hóa đường truyền giữa client và server, hoàn toàn không chặn được mã độc JS đã chèn vào nội dung trang."
+        }
+      ],
+      "explanation": "Output Encoding biến ký tự đặc biệt (<, >, \") thành thực thể an toàn, kết hợp CSP để giảm thiểu rủi ro thực thi script trái phép."
+    },
+    {
+      "id": "eng-conf-102",
+      "type": "cloze",
+      "topic": "Tiếng Anh / Từ vựng dễ nhầm / Động từ",
+      "tags": [
+        "TOEIC",
+        "Confusable"
+      ],
+      "question": "Please {{c1::ensure}} that all confidential files are encrypted before leaving the workstation.",
+      "hints": [
+        "Động từ: đảm bảo chắc chắn điều gì đó xảy ra.",
+        "e _ _ _ _ e (6 chữ cái)"
+      ],
+      "traps": [
+        {
+          "wrong_input": "insure",
+          "trap_tag": "nham_ensure_vs_insure",
+          "trap_feedback": "'insure' mang nghĩa mua bảo hiểm tài chính (insurance). Khi nói 'đảm bảo làm gì đó', dùng 'ensure'."
+        },
+        {
+          "wrong_input": "assure",
+          "trap_tag": "nham_ensure_vs_assure",
+          "trap_feedback": "'assure' dùng với con người (trấn an ai đó: assure someone). Còn 'ensure' đi trực tiếp với sự việc (ensure that...)."
+        }
+      ],
+      "phonetic": "/ɪnˈʃʊər/",
+      "tts_text": "Please ensure that all confidential files are encrypted before leaving the workstation.",
+      "explanation": "Phân biệt nhanh: Ensure = đảm bảo sự việc; Insure = bảo hiểm; Assure = trấn an ai đó."
+    },
+    {
+      "id": "sys-db-103",
+      "type": "true_false",
+      "topic": "Kiến trúc hệ thống / Cơ sở dữ liệu / Indexing",
+      "tags": [
+        "SystemDesign",
+        "Database"
+      ],
+      "question": "Tạo càng nhiều chỉ mục (Index) trên tất cả các cột của một bảng SQL thì hiệu năng tổng thể của hệ thống càng tăng.",
+      "hints": [
+        "Hãy nghĩ xem Index giúp tăng tốc thao tác ĐỌC hay thao tác GHI?",
+        "Mỗi lần INSERT/UPDATE/DELETE, Database phải làm thêm việc gì với các cây B-Tree?"
+      ],
+      "answer_bool": false,
+      "trap_tag": "ngo_nhan_index_mien_phi",
+      "reason_options": [
+        {
+          "text": "Index tăng tốc truy vấn đọc (SELECT) nhưng làm chậm ghi (INSERT/UPDATE/DELETE) và tốn thêm dung lượng lưu trữ.",
+          "is_correct": true
+        },
+        {
+          "text": "Index chỉ có tác dụng với cột khóa chính, không hỗ trợ cột thường.",
+          "is_correct": false
+        },
+        {
+          "text": "Tạo nhiều Index làm dữ liệu trong bảng tự động bị trùng lặp.",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Index là sự đánh đổi (trade-off): đọc nhanh hơn nhưng ghi chậm hơn vì mọi thao tác thay đổi dữ liệu đều phải cập nhật lại các cấu trúc chỉ mục liên quan."
+    },
+    {
+      "id": "sys-queue-104",
+      "type": "flashcard",
+      "topic": "Kiến trúc hệ thống / Bất đồng bộ / Message Queue",
+      "question": "Tại sao nên đặt Message Queue (như RabbitMQ, Kafka) giữa dịch vụ tiếp nhận yêu cầu và dịch vụ xử lý nặng?",
+      "hints": [
+        "Nghĩ tới 3 lợi ích lớn khi lưu lượng truy cập tăng đột biến (traffic spike).",
+        "Từ khóa mỏ neo: Tách rời (Decoupling) • Cắt đỉnh tải (Load Leveling) • Thử lại khi lỗi (Retry)."
+      ],
+      "key_points": [
+        "Giảm độ trễ phản hồi: API trả lời người dùng ngay thay vì bắt chờ tác vụ nặng xong.",
+        "Cắt đỉnh tải (Traffic Smoothing): Hàng đợi hấp thụ lượng yêu cầu tăng vọt để worker xử lý từ từ theo sức chịu tải.",
+        "Tách rời & chịu lỗi (Decoupling & Resilience): Worker tạm sập thì tin nhắn vẫn nằm an toàn trong hàng đợi để xử lý lại sau."
+      ],
+      "common_trap": "Nhiều người nhầm rằng dùng Message Queue giúp tác vụ xử lý chạy nhanh hơn — thực tế tổng thời gian xử lý 1 tác vụ không giảm, nó chỉ giúp hệ thống không bị sập khi quá tải và cải thiện độ mượt cho người dùng.",
+      "trap_tag": "nham_queue_tang_toc_xu_ly"
+    }
+  ]
+}

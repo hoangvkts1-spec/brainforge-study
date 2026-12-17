@@ -1,0 +1,20 @@
+{
+  "name": "brainforge-android",
+  "version": "3.0.0",
+  "description": "BrainForge v3.0 — Air-Gapped Focused Cognitive Study App (FSRS + Strict Learning Science + Android Widgets)",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android && node scripts/setup-android-native.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/filesystem": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/share": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0"
+  }
+}

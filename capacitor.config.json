@@ -1,0 +1,13 @@
+{
+  "appId": "vn.brainforge.study",
+  "appName": "BrainForge",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#3F51B5"
+    }
+  }
+}

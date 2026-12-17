@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "pack_name": "Bộ đề tự soạn (Mẫu chuẩn BrainForge v2)",
+  "items": [
+    {
+      "id": "custom-mcq-001",
+      "type": "mcq",
+      "topic": "Chuyên môn / Chủ đề lớn / Chủ đề con",
+      "tags": [
+        "CoBan"
+      ],
+      "question": "Ví dụ câu hỏi trắc nghiệm có cài bẫy tư duy?",
+      "hints": [
+        "Gợi ý 1: Nhắc nguyên lý cốt lõi.",
+        "Gợi ý 2: Loại trừ bớt phương án nhiễu."
+      ],
+      "options": [
+        {
+          "text": "Phương án đúng",
+          "is_correct": true
+        },
+        {
+          "text": "Phương án bẫy hay nhầm",
+          "is_correct": false,
+          "trap_tag": "ma_bay_vi_du",
+          "trap_feedback": "Giải thích trúng đích vì sao phương án này là bẫy."
+        },
+        {
+          "text": "Phương án nhiễu 2",
+          "is_correct": false
+        },
+        {
+          "text": "Phương án nhiễu 3",
+          "is_correct": false
+        }
+      ],
+      "explanation": "Giải thích cốt lõi ngắn gọn."
+    },
+    {
+      "id": "custom-cloze-002",
+      "type": "cloze",
+      "topic": "Tiếng Anh / Từ vựng công việc / Mẫu mới",
+      "tags": [
+        "TOEIC"
+      ],
+      "question": "We need to {{c1::mitigate}} security risks before deploying to production.",
+      "hints": [
+        "Động từ: giảm thiểu (rủi ro)",
+        "m _ _ _ _ _ _ e (8 ký tự)"
+      ],
+      "traps": [
+        {
+          "wrong_input": "migrate",
+          "trap_tag": "nham_mitigate_vs_migrate",
+          "trap_feedback": "'migrate' là di chuyển dữ liệu/hệ thống, còn giảm thiểu rủi ro là 'mitigate'."
+        }
+      ],
+      "phonetic": "/ˈmɪt.ɪ.ɡeɪt/",
+      "tts_text": "We need to mitigate security risks before deploying to production.",
+      "explanation": "Mitigate = giảm nhẹ, giảm thiểu (thường đi với risk, impact, damage)."
+    }
+  ]
+}
